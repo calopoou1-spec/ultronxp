@@ -530,7 +530,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,15,26,.14)
   <div class="label">PERGUNTAS FREQUENTES</div>
   <div class="faq-item open"><button class="faq-q">Existe fidelidade ou multa de cancelamento? <span>+</span></button><div class="faq-a">Não. Você cancela quando quiser e o acesso continua até o fim do mês já pago. Não há cobrança depois do cancelamento.</div></div>
   <div class="faq-item"><button class="faq-q">Como é feito o pagamento? <span>+</span></button><div class="faq-a">Pelo checkout seguro da Stripe, com cartão de crédito ou boleto. O Pix para assinaturas chega em breve. A assinatura se renova sozinha todo mês até você cancelar. Nenhum dado de pagamento é digitado ou guardado neste site.</div></div>
-  <div class="faq-item"><button class="faq-q">Como cancelo ou troco a forma de pagamento? <span>+</span></button><div class="faq-a">Fale com a gente pelo e-mail ou WhatsApp no fim da página e resolvemos no mesmo dia, sem multa. Quando o portal do assinante estiver ativo, o botão “Gerenciar minha assinatura” também aparece no fim da página.</div></div>
+  <div class="faq-item"><button class="faq-q">Como cancelo ou troco a forma de pagamento? <span>+</span></button><div class="faq-a">Você pode cancelar quando quiser, sem multa, pelos canais de atendimento no fim da página. Quando o portal do assinante estiver ativo, o botão “Gerenciar minha assinatura” também aparece lá.</div></div>
   <div class="faq-item"><button class="faq-q">Posso trocar de plano no meio do mês? <span>+</span></button><div class="faq-a">Sim. O upgrade vale na hora, e você paga só a diferença proporcional. O downgrade vale a partir do próximo ciclo.</div></div>
   <div class="faq-item"><button class="faq-q">E se as horas do mês não forem usadas? <span>+</span></button><div class="faq-a">Até 20% das horas não usadas passam para o mês seguinte. Também é possível pausar a assinatura entre um projeto e outro.</div></div>
   <div class="faq-item"><button class="faq-q">De quem é o jogo e o código? <span>+</span></button><div class="faq-a">É seu, em todos os planos. Entregamos código-fonte, arte e acessos às lojas em seu nome.</div></div>
@@ -539,7 +539,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,15,26,.14)
 <section class="thanks" id="cta">
   <div class="thanks-left">
     <h2><span class="red">Pronto</span><br>para começar?</h2>
-    <p>Escolha um plano, assine pelo checkout seguro e em até 24h a equipe entra em contato para o onboarding. Ficou com dúvida? Chame a gente direto.</p>
+    <p>Escolha um plano, assine pelo checkout seguro e em até 24h a equipe entra em contato para o onboarding.</p>
     <div class="hero-actions">
       <button class="btn" data-scroll="#plans">Escolher meu plano <i>→</i></button>
       <button class="btn ghost" id="portalBtn" hidden>Gerenciar minha assinatura <i>⚙</i></button>
@@ -622,8 +622,8 @@ var SELLER={
  nome:'',        /* ex.: 'Nome Completo' ou razão social */
  documento:'',   /* ex.: 'CPF 000.000.000-00' ou 'CNPJ 00.000.000/0001-00' */
  endereco:'',    /* ex.: 'Rua, número — Cidade/UF, CEP' */
- email:'calopoou1@gmail.com',
- whatsapp:'5592986352724' /* só números, com 55 + DDD */
+ email:'',      /* e-mail de contato (recomendado: um e-mail só do negócio) */
+ whatsapp:''    /* só números, com 55 + DDD — deixe vazio para não mostrar */
 };
 /* ===== DADOS — edite aqui preços e planos ===== */
 var PLANS=[
@@ -765,6 +765,8 @@ $('#toTop').addEventListener('click',function(){scrollToSel('#top')});
  if(SELLER.email)em.href='mailto:'+SELLER.email+'?subject='+encodeURIComponent('Dúvida sobre os planos UltronXP');else em.hidden=true;
  if(wa)wb.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Olá! Tenho uma dúvida sobre os planos UltronXP.');else wb.hidden=true;
  tx.textContent=SELLER.email?SELLER.email:'';
+ if(!SELLER.email&&!wa)$('.socials').hidden=true;
+ if(!rows.length)$('#sellerInfo').hidden=true;
  $('#year').textContent=new Date().getFullYear();
 })();
 $$('[data-src-from]').forEach(function(img){var src=$(img.getAttribute('data-src-from'));if(src)img.src=src.src});
