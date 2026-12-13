@@ -199,8 +199,6 @@ textarea{resize:vertical;min-height:80px}
 .secure-note b{color:#fff}
 .pay-btn{width:100%;justify-content:space-between;margin-top:12px}
 .pay-btn[disabled]{opacity:.6;cursor:wait}
-.alt-label{font-size:10.5px;letter-spacing:.1em;font-weight:800;color:#8a8a90;margin:16px 0 8px;display:flex;align-items:center;gap:10px}
-.alt-label:after{content:"";flex:1;height:1px;background:#222}
 .addon-note{font-size:11.5px;color:#ffcf6b;line-height:1.45;border-top:1px solid #222;padding-top:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#161618;border:1px solid var(--red);color:#fff;border-radius:999px;padding:12px 18px;font-size:13px;font-weight:600;z-index:200;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 .toast.show{transform:translate(-50%,0)}
@@ -461,7 +459,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,15,26,.14)
 <section id="builder">
   <div class="section-head">
     <div><div class="label">MONTE O SEU</div><h2>Plano + <span class="red">adicionais</span></h2></div>
-    <p>Escolha a base e some os extras que o seu jogo precisa. O valor é atualizado na hora e vai direto para o pedido de assinatura.</p>
+    <p>Escolha a base e some os extras que o seu jogo precisa. O valor é atualizado na hora e vai direto para a sua assinatura.</p>
   </div>
   <div class="estimator">
     <div>
@@ -552,7 +550,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,15,26,.14)
 <section class="thanks" id="cta">
   <div class="thanks-left">
     <h2><span class="red">Pronto</span><br>para começar?</h2>
-    <p>Escolha um plano, envie o pedido e em até 24h a equipe entra em contato para o onboarding. Ficou com dúvida? Chame a gente direto.</p>
+    <p>Escolha um plano, assine pelo checkout seguro e em até 24h a equipe entra em contato para o onboarding. Ficou com dúvida? Chame a gente direto.</p>
     <div class="hero-actions">
       <button class="btn" data-scroll="#plans">Escolher meu plano <i>→</i></button>
       <button class="btn ghost" id="portalBtn" hidden>Gerenciar minha assinatura <i>⚙</i></button>
@@ -574,7 +572,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,15,26,.14)
 <div class="overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-label="Pedido de assinatura">
   <div class="modal">
     <button class="close" data-close aria-label="Fechar">✕</button>
-    <div class="label">PEDIDO DE ASSINATURA</div>
+    <div class="label">ASSINATURA</div>
     <h3 id="coTitle">Plano <em>Pro</em></h3>
     <div class="checkout">
       <div class="est-result">
@@ -595,13 +593,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,15,26,.14)
           <div class="error full" data-err="terms" style="margin-top:-6px"></div>
         </div>
         <button type="button" class="btn pay-btn" id="payNow">Pagar com segurança <i>🔒</i></button>
-        <div class="alt-label">PREFERE FALAR ANTES?</div>
-        <div class="form-actions">
-          <button type="button" class="btn ghost small" id="sendOrder">Enviar pedido <i>→</i></button>
-          <button type="button" class="btn ghost small" id="copyOrder">Copiar <i>⧉</i></button>
-          <button type="button" class="btn ghost small" id="downloadOrder">Baixar .txt <i>↓</i></button>
-        </div>
-        <div class="success-box" id="successBox">✅ Pedido pronto. Se o app de e-mail não abrir, use “Copiar” ou “Baixar .txt” e envie para nós manualmente.</div>
       </form>
     </div>
   </div>
@@ -731,7 +722,7 @@ $('#builderCta').addEventListener('click',function(){openCheckout(bPlan,bAddons.
 })();
 
 /* ===== checkout ===== */
-function openCheckout(planId,addons){co={plan:planId,addons:addons};renderCheckout();$('#successBox').classList.remove('show');$('#checkoutOverlay').classList.add('open')}
+function openCheckout(planId,addons){co={plan:planId,addons:addons};renderCheckout();$('#checkoutOverlay').classList.add('open')}
 function renderCheckout(){
  var q=quote(co.plan,co.addons);
  $('#coTitle').innerHTML='Plano <em>'+q.plan.name+'</em>';
@@ -746,12 +737,11 @@ $$('[data-close]').forEach(function(b){b.addEventListener('click',closeOverlays)
 $$('.overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeOverlays()})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOverlays()});
 function fld(n){return $('#checkoutForm').elements.namedItem(n)}
-function orderText(){var q=quote(co.plan,co.addons);return "UltronXP — pedido de assinatura\n\nPlano: "+q.plan.name+"\nCobrança: Mensal"+"\nAdicionais: "+(q.addonNames.length?q.addonNames.join(', '):'Nenhum')+"\nValor: "+fmt(q.month)+"/mês"+"\n\nNome: "+cleanText(fld('name').value,80)+"\nEmail: "+cleanText(fld('email').value,120)+"\nWhatsApp: "+(fld('phone').value.trim()||'—')+"\n\nSobre o jogo:\n"+(fld('message').value.trim()||'—')}
 function validate(){var ok=true;
  function setErr(k,msg){$('[data-err="'+k+'"]').textContent=msg||'';if(msg)ok=false}
  setErr('name',fld('name').value.trim().length>=2?'':'Informe seu nome (mínimo de 2 caracteres)');
  setErr('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fld('email').value.trim())?'':'Informe um e-mail válido');
- setErr('terms',fld('terms').checked?'':'Marque para confirmar o pedido');
+ setErr('terms',fld('terms').checked?'':'Marque para continuar');
  return ok}
 /* ===== pagamento via Stripe ===== */
 function safeStripeUrl(u,host){try{var x=new URL(u);return x.protocol==='https:'&&x.hostname===host?x:null}catch(e){return null}}
@@ -761,7 +751,7 @@ $('#payNow').addEventListener('click',function(){
  if(paying)return;
  if(!validate()){toast('Preencha os campos destacados');return}
  var raw=STRIPE.links[co.plan],url=safeStripeUrl(raw,'buy.stripe.com');
- if(!url){toast('Pagamento online ainda não disponível para este plano. Use “Enviar pedido” abaixo.');return}
+ if(!url){toast('Pagamento online disponível em breve. Fale com a gente pelos contatos no fim da página.');return}
  var email=cleanText(fld('email').value,120);
  if(email)url.searchParams.set('prefilled_email',email);
  url.searchParams.set('client_reference_id',(co.plan+'_'+Date.now()).replace(/[^A-Za-z0-9_-]/g,''));
@@ -777,9 +767,6 @@ $('#payNow').addEventListener('click',function(){
  else if(st==='cancelado'){setTimeout(function(){toast('Pagamento não concluído. Você pode tentar de novo quando quiser.')},600)}
  if(st&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash)}
 })();
-$('#sendOrder').addEventListener('click',function(){if(!validate()){toast('Preencha os campos destacados');return}$('#successBox').classList.add('show');var a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent('Pedido de assinatura — UltronXP')+'&body='+encodeURIComponent(orderText());document.body.appendChild(a);a.click();document.body.removeChild(a);toast('Abrindo seu app de e-mail…')});
-$('#copyOrder').addEventListener('click',function(){if(!validate()){toast('Preencha os campos destacados');return}copyText(orderText(),'Pedido copiado — cole em qualquer mensageiro');$('#successBox').classList.add('show')});
-$('#downloadOrder').addEventListener('click',function(){if(!validate()){toast('Preencha os campos destacados');return}var blob=new Blob([orderText()],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ultronxp-assinatura.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},800);toast('Arquivo ultronxp-assinatura.txt baixado');$('#successBox').classList.add('show')});
 
 /* ===== navegação ===== */
 $$('[data-scroll]').forEach(function(b){b.addEventListener('click',function(){scrollToSel(b.getAttribute('data-scroll'))})});
