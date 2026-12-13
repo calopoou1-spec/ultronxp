@@ -722,7 +722,7 @@ $('#payNow').addEventListener('click',function(){
  if(paying)return;
  if(!validate()){toast('Preencha os campos destacados');return}
  var raw=STRIPE.links[co.plan],url=safeStripeUrl(raw,'buy.stripe.com');
- if(!url){toast('Pagamento online disponível em breve. Fale com a gente pelos contatos no fim da página.');return}
+ if(!url){toast('As assinaturas abrem em breve. Volte mais tarde para assinar.');return}
  var email=cleanText(fld('email').value,120);
  if(email)url.searchParams.set('prefilled_email',email);
  url.searchParams.set('client_reference_id',(co.plan+'_'+Date.now()).replace(/[^A-Za-z0-9_-]/g,''));
